@@ -27,6 +27,19 @@ let reconnectTimer = null;
 let toastTimer = null;
 const listeners = new Set();
 
+function getWebSocketUrl() {
+  if (typeof window === "undefined") {
+    return "ws://localhost:3000/ws";
+  }
+  if (import.meta && import.meta.env && import.meta.env.VITE_WS_URL) {
+    return import.meta.env.VITE_WS_URL;
+  }
+  const isLocalhost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+  const host = isLocalhost && window.location.port !== "3000" ? "localhost:3000" : window.location.host;
+  return `${protocol}://${host}/ws`;
+}
+
 function getStoredName() {
   if (typeof window === "undefined") {
     return "Player";
@@ -66,7 +79,7 @@ export function connect() {
   }
 
   setState({ wsStatus: "connecting" });
-  socket = new WebSocket("ws://localhost:3000/ws");
+  socket = new WebSocket(getWebSocketUrl());
 
   socket.addEventListener("open", () => {
     setState({ wsStatus: "connected" });
