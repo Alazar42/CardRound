@@ -1,0 +1,9 @@
+- [x] Verify that the copilot-instructions.md file in the .github directory is created.
+- [x] Clarify Project Requirements
+- [x] Scaffold the Project
+- [x] Customize the Project
+- [x] Install Required Extensions (skipped - none required)
+- [x] Compile the Project (skipped - not requested)
+- [x] Create and Run Task (skipped - not needed)
+- [x] Launch the Project (skipped - not requested)
+- [x] Ensure Documentation is Complete
